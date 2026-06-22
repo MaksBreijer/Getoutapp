@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Screen Time API. NOTE: com.apple.developer.family-controls is a
+         RESTRICTED entitlement. You must request it from Apple at
+         https://developer.apple.com/contact/request/family-controls-distribution
+         before it can be used in a distributed build. -->
+    <key>com.apple.developer.family-controls</key>
+    <true/>
+
+    <!-- CoreNFC: read raw tags by identifier via NFCTagReaderSession. -->
+    <key>com.apple.developer.nfc.readersession.formats</key>
+    <array>
+        <string>TAG</string>
+        <string>NDEF</string>
+    </array>
+</dict>
+</plist>

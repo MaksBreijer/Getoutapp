@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Privacy usage strings shown in the system permission prompts. -->
+    <key>NFCReaderUsageDescription</key>
+    <string>GetOut reads your paired NFC tag to verify you're up and silence the alarm.</string>
+
+    <key>NSAlarmKitUsageDescription</key>
+    <string>GetOut schedules system alarms that break through Silent and Focus so you actually wake up.</string>
+
+    <key>NSFamilyControlsUsageDescription</key>
+    <string>GetOut briefly blocks distracting apps right after you wake up to help you start your day.</string>
+
+    <!-- AlarmKit presents its alert as a Live Activity; required to surface it
+         on the Lock Screen and in the Dynamic Island. -->
+    <key>NSSupportsLiveActivities</key>
+    <true/>
+
+    <!-- NFC tag identifiers we may interact with (kept broad for tag reading). -->
+    <key>com.apple.developer.nfc.readersession.iso7816.select-identifiers</key>
+    <array/>
+
+    <key>UILaunchScreen</key>
+    <dict>
+        <key>UIColorName</key>
+        <string></string>
+    </dict>
+
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <false/>
+    </dict>
+
+    <!-- Dark-first app. -->
+    <key>UIUserInterfaceStyle</key>
+    <string>Dark</string>
+
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+    </array>
+</dict>
+</plist>
