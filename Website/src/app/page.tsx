@@ -3,7 +3,7 @@ import Image from "next/image";
 import { SignupForm } from "./signup-form";
 
 export const metadata: Metadata = {
-  title: "GetOut — Your morning starts across the room",
+  title: "GetOut — Your alarm’s off switch lives somewhere else",
   description:
     "GetOut is the iPhone alarm that keeps your wake-up active until you scan a paired NFC tag away from bed.",
 };
@@ -59,11 +59,11 @@ export default function Home() {
   return (
     <main id="top">
       <div className="announcement">
-        <span>GETOUT — THE NO SNOOZE ALARM</span>
+        <span>THE FOUNDING DROP IS COMING</span>
         <i />
         <span>BUILT FOR IPHONE</span>
         <i />
-        <span>FOUNDING DROP · 2026</span>
+        <span>NO SUBSCRIPTION PLANNED</span>
       </div>
 
       <header className="header-wrap">
@@ -76,10 +76,10 @@ export default function Home() {
           </a>
 
           <div className="nav-links">
-            <a href="#story">The idea</a>
             <a href="#how">How it works</a>
-            <a href="#product">The tag</a>
-            <a href="#faq">Questions</a>
+            <a href="#product">GetOut Tag</a>
+            <a href="#different">Why GetOut</a>
+            <a href="#faq">FAQ</a>
           </div>
 
           <a className="nav-cta" href="#drop">Join the drop <span>↗</span></a>
@@ -88,10 +88,10 @@ export default function Home() {
 
       <section className="hero shell" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="kicker"><span /> A PHYSICAL ALARM FOR IPHONE</p>
-          <h1 id="hero-title">Your morning starts <em>across the room.</em></h1>
+          <p className="kicker"><span /> THE PHYSICAL ALARM FOR IPHONE</p>
+          <h1 id="hero-title">Your alarm’s <em>off switch</em> lives somewhere else.</h1>
           <p className="hero-lede">
-            GetOut keeps your wake-up active until you walk to a paired NFC tag and scan it. No puzzle in bed. No sleepy negotiation. Just feet on the floor.
+            GetOut keeps your wake-up active until you walk to a paired tag and scan it. No puzzle in bed. No sleepy negotiation. Just feet on the floor.
           </p>
           <div className="hero-actions">
             <a className="button primary-button" href="#drop">Join the first drop <span>↗</span></a>
@@ -100,7 +100,7 @@ export default function Home() {
           <div className="hero-trust">
             <div><strong>iOS 26+</strong><small>NATIVE IPHONE APP</small></div>
             <div><strong>NFC</strong><small>PHYSICAL WAKE-UP KEY</small></div>
-            <div><strong>24</strong><small>STEPS INTO YOUR DAY</small></div>
+            <div><strong>1×</strong><small>BUY ONCE CONCEPT</small></div>
           </div>
         </div>
 
@@ -115,7 +115,6 @@ export default function Home() {
           <div className="media-badge badge-top"><span>01</span> PLACE IT FAR FROM BED</div>
           <div className="media-badge badge-bottom"><span>02</span> SCAN TO FINISH</div>
           <div className="hero-corner-mark" aria-hidden="true">GO</div>
-          <p className="hero-caption">One small tag.<br />One honest morning.</p>
         </div>
       </section>
 
@@ -126,10 +125,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="manifesto shell section" id="story" aria-labelledby="manifesto-title">
+      <section className="manifesto shell section" aria-labelledby="manifesto-title">
         <p className="section-index"><span>01</span> THE PROBLEM</p>
         <div className="manifesto-grid">
-          <h2 id="manifesto-title">We built the alarm our half-awake selves <em>couldn’t negotiate with.</em></h2>
+          <h2 id="manifesto-title">Willpower is a terrible <em>alarm feature.</em></h2>
           <div className="manifesto-copy">
             <p>Your evening self genuinely wants to get up. Your morning self is half asleep, holding the off button, and remarkably good at making excuses.</p>
             <p>GetOut moves that decision out of bed. The physical tag becomes the end of the alarm and the beginning of your morning.</p>
@@ -244,7 +243,7 @@ export default function Home() {
       <section className="promise shell section" aria-labelledby="promise-title">
         <p className="section-index"><span>05</span> THE GETOUT PROMISE</p>
         <div className="promise-inner">
-          <span className="promise-sun" aria-hidden="true">GO</span>
+          <span className="promise-sun" aria-hidden="true">◒</span>
           <h2 id="promise-title">You don’t need more motivation.<br /><em>You need fewer negotiations.</em></h2>
           <p>Built for people who mean it when they set an alarm—and know better than to trust themselves at 7:00.</p>
           <small>NO SNOOZE CLUB · RULE № 01</small>
