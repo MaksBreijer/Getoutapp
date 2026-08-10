@@ -1,0 +1,131 @@
+import { Resend } from "resend";
+
+import { createClient } from "@/lib/supabase/server";
+
+export const runtime = "nodejs";
+
+const notificationRecipients = [
+  "mswitkamp@gmail.com",
+  "maksbreijer@gmail.com",
+] as const;
+
+const emailPattern =
+  /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
+
+function escapeHtml(value: string) {
+  return value.replace(
+    /[&<>'"]/g,
+    (character) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "'": "&#39;",
+        '"': "&quot;",
+      })[character] ?? character,
+  );
+}
+
+export async function POST(request: Request) {
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+
+  if (contentLength > 10_000) {
+    return Response.json({ error: "Request is too large." }, { status: 413 });
+  }
+
+  const apiKey = process.env.RESEND_API_KEY;
+  const emailDomain = process.env.RESEND_EMAIL_DOMAIN;
+
+  if (!apiKey || !emailDomain || !/^[a-z0-9.-]+$/i.test(emailDomain)) {
+    console.error("[signup] Email delivery is not configured.");
+    return Response.json(
+      { error: "Signup is temporarily unavailable. Please try again later." },
+      { status: 503 },
+    );
+  }
+
+  let body: { email?: unknown; website?: unknown };
+
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json({ error: "Invalid request." }, { status: 400 });
+  }
+
+  // A hidden field catches simple bots without collecting extra visitor data.
+  if (typeof body.website === "string" && body.website.length > 0) {
+    return Response.json({ ok: true });
+  }
+
+  if (typeof body.email !== "string") {
+    return Response.json(
+      { error: "Enter a valid email address." },
+      { status: 400 },
+    );
+  }
+
+  const email = body.email.trim().toLowerCase();
+
+  if (email.length > 254 || !emailPattern.test(email)) {
+    return Response.json(
+      { error: "Enter a valid email address." },
+      { status: 400 },
+    );
+  }
+
+  const supabase = await createClient();
+  const { error: databaseError } = await supabase
+    .from("waitlist_signups")
+    .insert({ email });
+
+  if (databaseError?.code === "23505") {
+    return Response.json({ ok: true });
+  }
+
+  if (databaseError) {
+    console.error("[signup] Database insert failed", {
+      code: databaseError.code,
+    });
+    return Response.json(
+      { error: "We could not save your signup. Please try again." },
+      { status: 500 },
+    );
+  }
+
+  const submittedAt = new Intl.DateTimeFormat("nl-NL", {
+    dateStyle: "full",
+    timeStyle: "short",
+    timeZone: "Europe/Amsterdam",
+  }).format(new Date());
+
+  const resend = new Resend(apiKey);
+  const { error: emailError } = await resend.emails.send({
+    from: `GetOut <notifications@${emailDomain}>`,
+    to: [...notificationRecipients],
+    subject: "Nieuwe GetOut-inschrijving",
+    html: `
+      <div style="font-family:Arial,sans-serif;color:#171613;line-height:1.6">
+        <h1 style="font-size:24px;margin:0 0 16px">Nieuwe GetOut-inschrijving</h1>
+        <p style="margin:0 0 8px"><strong>E-mailadres:</strong> ${escapeHtml(email)}</p>
+        <p style="margin:0;color:#6f6a61"><strong>Tijdstip:</strong> ${escapeHtml(submittedAt)}</p>
+      </div>
+    `,
+    text: `Nieuwe GetOut-inschrijving\n\nE-mailadres: ${email}\nTijdstip: ${submittedAt}`,
+  });
+
+  if (emailError) {
+    console.error("[signup] Notification email failed", {
+      name: emailError.name,
+      message: emailError.message,
+    });
+    return Response.json(
+      {
+        error:
+          "Your signup was saved, but the notification could not be sent yet.",
+      },
+      { status: 502 },
+    );
+  }
+
+  return Response.json({ ok: true });
+}

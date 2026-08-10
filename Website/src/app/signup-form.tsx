@@ -4,10 +4,43 @@ import { FormEvent, useState } from "react";
 
 export function SignupForm() {
   const [joined, setJoined] = useState(false);
+  const [email, setEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setJoined(true);
+    setSubmitting(true);
+    setError("");
+
+    const formData = new FormData(event.currentTarget);
+
+    try {
+      const response = await fetch("/api/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email,
+          website: formData.get("website"),
+        }),
+      });
+
+      const result = (await response.json()) as { error?: string };
+
+      if (!response.ok) {
+        throw new Error(result.error ?? "Something went wrong. Please try again.");
+      }
+
+      setJoined(true);
+    } catch (submitError) {
+      setError(
+        submitError instanceof Error
+          ? submitError.message
+          : "Something went wrong. Please try again.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   if (joined) {
@@ -20,10 +53,31 @@ export function SignupForm() {
   }
 
   return (
-    <form className="signup-form" onSubmit={submit}>
+    <form className="signup-form" onSubmit={submit} noValidate>
       <label className="sr-only" htmlFor="email">Email address</label>
-      <input id="email" type="email" placeholder="YOUR EMAIL ADDRESS" required />
-      <button type="submit">JOIN THE CLUB <span aria-hidden="true">↗</span></button>
+      <input
+        id="email"
+        type="email"
+        value={email}
+        onChange={(event) => setEmail(event.target.value)}
+        placeholder="YOUR EMAIL ADDRESS"
+        autoComplete="email"
+        inputMode="email"
+        maxLength={254}
+        aria-describedby={error ? "signup-error" : undefined}
+        aria-invalid={Boolean(error)}
+        disabled={submitting}
+        required
+      />
+      <label className="signup-honeypot" aria-hidden="true">
+        Website
+        <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </label>
+      <button type="submit" disabled={submitting}>
+        {submitting ? "JOINING…" : "JOIN THE CLUB"}{" "}
+        <span aria-hidden="true">↗</span>
+      </button>
+      {error ? <p className="signup-error" id="signup-error" role="alert">{error}</p> : null}
     </form>
   );
 }
