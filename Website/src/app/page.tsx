@@ -70,7 +70,14 @@ export default function Home() {
         <nav className="pill-nav shell" aria-label="Primary navigation">
           <a className="brand" href="#top" aria-label="GetOut home">
             <span className="brand-mark" aria-hidden="true">
-              <span>Get</span><span>Out</span>
+              <Image
+                src="/getout-logo.png"
+                alt=""
+                width={415}
+                height={415}
+                sizes="45px"
+                priority
+              />
             </span>
             <strong>GetOut</strong>
           </a>

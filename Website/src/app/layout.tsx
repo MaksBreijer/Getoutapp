@@ -20,7 +20,6 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: "The physical iPhone alarm you finish across the room.",
     applicationName: "GetOut",
-    icons: { icon: "/favicon.svg" },
     openGraph: {
       title: "GetOut — Your alarm’s off switch lives somewhere else",
       description: "The physical iPhone alarm you finish across the room.",
