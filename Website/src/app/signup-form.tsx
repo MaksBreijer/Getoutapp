@@ -21,6 +21,7 @@ export function SignupForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email,
+          consent: formData.get("consent") === "yes",
           website: formData.get("website"),
         }),
       });
@@ -77,6 +78,10 @@ export function SignupForm() {
         {submitting ? "JOINING…" : "JOIN THE CLUB"}{" "}
         <span aria-hidden="true">↗</span>
       </button>
+      <label className="signup-consent">
+        <input name="consent" type="checkbox" value="yes" disabled={submitting} required />
+        <span>I want GetOut launch and product news by email. I can unsubscribe at any time.</span>
+      </label>
       {error ? <p className="signup-error" id="signup-error" role="alert">{error}</p> : null}
     </form>
   );

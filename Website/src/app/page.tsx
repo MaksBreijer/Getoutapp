@@ -316,7 +316,7 @@ export default function Home() {
           <div className="footer-links">
             <div><strong>PRODUCT</strong><a href="#how">How it works</a><a href="#product">GetOut Tag</a><a href="#different">Why GetOut</a></div>
             <div><strong>HELP</strong><a href="#faq">FAQ</a><a href="#drop">Founding drop</a><a href="#top">Back to top</a></div>
-            <div><strong>LEGAL</strong><a href="#top">Privacy</a><a href="#top">Terms</a><a href="#top">Support</a></div>
+            <div><strong>LEGAL</strong><a href="#top">Privacy</a><a href="#top">Terms</a><a href="/contact">Support</a></div>
           </div>
         </div>
         <div className="shell footer-bottom">
