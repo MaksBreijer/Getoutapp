@@ -1,10 +1,21 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const instrumentSans = Instrument_Sans({
+  variable: "--font-instrument-sans",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
@@ -15,21 +26,21 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(origin),
     title: {
-      default: "GetOut — Your alarm’s off switch lives somewhere else",
+      default: "GetOut — Your morning starts across the room",
       template: "%s | GetOut",
     },
     description: "The physical iPhone alarm you finish across the room.",
     applicationName: "GetOut",
     icons: { icon: "/favicon.svg" },
     openGraph: {
-      title: "GetOut — Your alarm’s off switch lives somewhere else",
+      title: "GetOut — Your morning starts across the room",
       description: "The physical iPhone alarm you finish across the room.",
       type: "website",
       images: [{ url: `${origin}/og.png`, width: 1536, height: 864, alt: "GetOut alarm app and NFC tag" }],
     },
     twitter: {
       card: "summary_large_image",
-      title: "GetOut — Your alarm’s off switch lives somewhere else",
+      title: "GetOut — Your morning starts across the room",
       description: "The physical iPhone alarm you finish across the room.",
       images: [`${origin}/og.png`],
     },
@@ -39,7 +50,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>{children}</body>
+      <body className={`${instrumentSans.variable} ${instrumentSerif.variable}`}>{children}</body>
     </html>
   );
 }
