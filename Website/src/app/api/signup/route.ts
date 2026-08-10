@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 
+import { addNewsletterContact } from "@/lib/resend/newsletter";
 import { createClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
@@ -44,7 +45,7 @@ export async function POST(request: Request) {
     );
   }
 
-  let body: { email?: unknown; website?: unknown };
+  let body: { consent?: unknown; email?: unknown; website?: unknown };
 
   try {
     body = await request.json();
@@ -73,12 +74,29 @@ export async function POST(request: Request) {
     );
   }
 
+  if (body.consent !== true) {
+    return Response.json(
+      { error: "Please confirm that you want to receive GetOut news." },
+      { status: 400 },
+    );
+  }
+
   const supabase = await createClient();
   const { error: databaseError } = await supabase
     .from("waitlist_signups")
-    .insert({ email });
+    .insert({
+      email,
+      marketing_consent_at: new Date().toISOString(),
+      consent_source: "founding_drop",
+    });
 
   if (databaseError?.code === "23505") {
+    const newsletter = await addNewsletterContact(email);
+    if (newsletter.error) {
+      console.error("[signup] Existing contact could not be synced", {
+        name: newsletter.error.name,
+      });
+    }
     return Response.json({ ok: true });
   }
 
@@ -90,6 +108,14 @@ export async function POST(request: Request) {
       { error: "We could not save your signup. Please try again." },
       { status: 500 },
     );
+  }
+
+  const newsletter = await addNewsletterContact(email);
+  if (newsletter.error) {
+    console.error("[signup] Resend contact sync failed", {
+      name: newsletter.error.name,
+      message: newsletter.error.message,
+    });
   }
 
   const submittedAt = new Intl.DateTimeFormat("nl-NL", {

@@ -7,12 +7,21 @@ export async function GET() {
   const emailConfigured = Boolean(
     process.env.RESEND_API_KEY && process.env.RESEND_EMAIL_DOMAIN,
   );
+  const newsletterConfigured = Boolean(
+    process.env.RESEND_NEWSLETTER_SEGMENT_ID &&
+      process.env.RESEND_NEWSLETTER_TOPIC_ID,
+  );
+  const mollieConfigured = Boolean(
+    process.env.MOLLIE_API_KEY && process.env.SUPABASE_SECRET_KEY,
+  );
 
   return Response.json({
     status: "ok",
     services: {
       supabase: supabaseConfigured ? "configured" : "waiting_for_credentials",
       email: emailConfigured ? "configured" : "waiting_for_credentials",
+      newsletter: newsletterConfigured ? "configured" : "waiting_for_configuration",
+      mollie: mollieConfigured ? "configured" : "waiting_for_credentials",
       vercel: process.env.VERCEL ? "deployed" : "local",
     },
   });
