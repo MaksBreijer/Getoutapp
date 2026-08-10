@@ -31,7 +31,7 @@ export async function POST(request: Request) {
   const contentLength = Number(request.headers.get("content-length") ?? 0);
 
   if (contentLength > 10_000) {
-    return Response.json({ error: "Request is too large." }, { status: 413 });
+    return Response.json({ error: "De aanvraag is te groot." }, { status: 413 });
   }
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -40,7 +40,7 @@ export async function POST(request: Request) {
   if (!apiKey || !emailDomain || !/^[a-z0-9.-]+$/i.test(emailDomain)) {
     console.error("[signup] Email delivery is not configured.");
     return Response.json(
-      { error: "Signup is temporarily unavailable. Please try again later." },
+      { error: "Aanmelden is tijdelijk niet mogelijk. Probeer het later opnieuw." },
       { status: 503 },
     );
   }
@@ -50,7 +50,7 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return Response.json({ error: "Invalid request." }, { status: 400 });
+    return Response.json({ error: "Ongeldige aanvraag." }, { status: 400 });
   }
 
   // A hidden field catches simple bots without collecting extra visitor data.
@@ -60,7 +60,7 @@ export async function POST(request: Request) {
 
   if (typeof body.email !== "string") {
     return Response.json(
-      { error: "Enter a valid email address." },
+      { error: "Vul een geldig e-mailadres in." },
       { status: 400 },
     );
   }
@@ -69,14 +69,14 @@ export async function POST(request: Request) {
 
   if (email.length > 254 || !emailPattern.test(email)) {
     return Response.json(
-      { error: "Enter a valid email address." },
+      { error: "Vul een geldig e-mailadres in." },
       { status: 400 },
     );
   }
 
   if (body.consent !== true) {
     return Response.json(
-      { error: "Please confirm that you want to receive GetOut news." },
+      { error: "Bevestig dat je GetOut-nieuws wilt ontvangen." },
       { status: 400 },
     );
   }
@@ -105,7 +105,7 @@ export async function POST(request: Request) {
       code: databaseError.code,
     });
     return Response.json(
-      { error: "We could not save your signup. Please try again." },
+      { error: "We konden je aanmelding niet opslaan. Probeer het opnieuw." },
       { status: 500 },
     );
   }
@@ -147,7 +147,7 @@ export async function POST(request: Request) {
     return Response.json(
       {
         error:
-          "Your signup was saved, but the notification could not be sent yet.",
+          "Je aanmelding is opgeslagen, maar de bevestiging kon nog niet worden verstuurd.",
       },
       { status: 502 },
     );

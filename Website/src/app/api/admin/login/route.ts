@@ -50,6 +50,16 @@ export async function POST(request: Request) {
       name: error.name,
       status: error.status,
     });
+    if (error.status === 429) {
+      return Response.json(
+        {
+          error:
+            "Er zijn te snel meerdere inloglinks aangevraagd. Wacht ongeveer een uur en vraag daarna één nieuwe link aan.",
+        },
+        { status: 429 },
+      );
+    }
+
     return Response.json(
       { error: "De inloglink kon niet worden verstuurd. Probeer het later opnieuw." },
       { status: 502 },

@@ -15,21 +15,21 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(origin),
     title: {
-      default: "GetOut — Your alarm’s off switch lives somewhere else",
+      default: "GetOut — De uitknop van je wekker hangt ergens anders",
       template: "%s | GetOut",
     },
-    description: "The physical iPhone alarm you finish across the room.",
+    description: "De fysieke iPhone-wekker die je aan de andere kant van de kamer stopt.",
     applicationName: "GetOut",
     openGraph: {
-      title: "GetOut — Your alarm’s off switch lives somewhere else",
-      description: "The physical iPhone alarm you finish across the room.",
+      title: "GetOut — De uitknop van je wekker hangt ergens anders",
+      description: "De fysieke iPhone-wekker die je aan de andere kant van de kamer stopt.",
       type: "website",
-      images: [{ url: `${origin}/og.png`, width: 1536, height: 864, alt: "GetOut alarm app and NFC tag" }],
+      images: [{ url: `${origin}/og.png`, width: 1536, height: 864, alt: "GetOut-wekkerapp en NFC-tag" }],
     },
     twitter: {
       card: "summary_large_image",
-      title: "GetOut — Your alarm’s off switch lives somewhere else",
-      description: "The physical iPhone alarm you finish across the room.",
+      title: "GetOut — De uitknop van je wekker hangt ergens anders",
+      description: "De fysieke iPhone-wekker die je aan de andere kant van de kamer stopt.",
       images: [`${origin}/og.png`],
     },
   };
@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="nl">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>{children}</body>
     </html>
   );

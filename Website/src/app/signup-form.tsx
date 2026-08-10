@@ -29,7 +29,7 @@ export function SignupForm() {
       const result = (await response.json()) as { error?: string };
 
       if (!response.ok) {
-        throw new Error(result.error ?? "Something went wrong. Please try again.");
+        throw new Error(result.error ?? "Er ging iets mis. Probeer het opnieuw.");
       }
 
       setJoined(true);
@@ -37,7 +37,7 @@ export function SignupForm() {
       setError(
         submitError instanceof Error
           ? submitError.message
-          : "Something went wrong. Please try again.",
+          : "Er ging iets mis. Probeer het opnieuw.",
       );
     } finally {
       setSubmitting(false);
@@ -48,20 +48,20 @@ export function SignupForm() {
     return (
       <div className="signup-success" role="status">
         <span>✓</span>
-        <div><strong>You&apos;re in.</strong><small>Welcome to the No Snooze Club.</small></div>
+        <div><strong>Je staat op de lijst.</strong><small>Welkom bij de No Snooze Club.</small></div>
       </div>
     );
   }
 
   return (
     <form className="signup-form" onSubmit={submit} noValidate>
-      <label className="sr-only" htmlFor="email">Email address</label>
+      <label className="sr-only" htmlFor="email">E-mailadres</label>
       <input
         id="email"
         type="email"
         value={email}
         onChange={(event) => setEmail(event.target.value)}
-        placeholder="YOUR EMAIL ADDRESS"
+        placeholder="JOUW E-MAILADRES"
         autoComplete="email"
         inputMode="email"
         maxLength={254}
@@ -75,12 +75,12 @@ export function SignupForm() {
         <input name="website" type="text" tabIndex={-1} autoComplete="off" />
       </label>
       <button type="submit" disabled={submitting}>
-        {submitting ? "JOINING…" : "JOIN THE CLUB"}{" "}
+        {submitting ? "AANMELDEN…" : "MELD JE AAN"}{" "}
         <span aria-hidden="true">↗</span>
       </button>
       <label className="signup-consent">
         <input name="consent" type="checkbox" value="yes" disabled={submitting} required />
-        <span>I want GetOut launch and product news by email. I can unsubscribe at any time.</span>
+        <span>Ik wil lancerings- en productnieuws van GetOut per e-mail ontvangen. Afmelden kan op elk moment.</span>
       </label>
       {error ? <p className="signup-error" id="signup-error" role="alert">{error}</p> : null}
     </form>

@@ -24,6 +24,25 @@ const moneyFormatter = new Intl.NumberFormat("nl-NL", {
   currency: "EUR",
 });
 
+const messageStatusLabels: Record<string, string> = {
+  new: "nieuw",
+  read: "gelezen",
+  replied: "beantwoord",
+  archived: "gearchiveerd",
+};
+
+const orderStatusLabels: Record<string, string> = {
+  open: "open",
+  pending: "in behandeling",
+  authorized: "goedgekeurd",
+  paid: "betaald",
+  failed: "mislukt",
+  canceled: "geannuleerd",
+  expired: "verlopen",
+  refunded: "terugbetaald",
+  charged_back: "teruggeboekt",
+};
+
 function formatDate(value: string) {
   return dateFormatter.format(new Date(value));
 }
@@ -152,7 +171,7 @@ export default async function AdminPage() {
                   </div>
                   <p>{message.message}</p>
                   <div className={styles.messageActions}>
-                    <span data-status={message.status}>{message.status}</span>
+                    <span data-status={message.status}>{messageStatusLabels[message.status] ?? message.status}</span>
                     <a href={`mailto:${message.email}?subject=${encodeURIComponent(`Re: ${message.subject}`)}`}>Beantwoorden</a>
                     {message.status !== "replied" ? (
                       <form action={updateMessageStatus}>
@@ -171,7 +190,7 @@ export default async function AdminPage() {
         <div className={styles.twoColumnPanels}>
           <section className={styles.panel}>
             <div className={styles.panelHeader}>
-              <div><p className={styles.eyebrow}>FOUNDING LIST</p><h2>Inschrijvingen</h2></div>
+              <div><p className={styles.eyebrow}>EERSTE OPLAGE</p><h2>Inschrijvingen</h2></div>
               <a href="https://resend.com/broadcasts" target="_blank" rel="noreferrer">Nieuwe mail ↗</a>
             </div>
             {signups.length === 0 ? <p className={styles.emptyState}>Nog geen inschrijvingen.</p> : (
@@ -193,7 +212,7 @@ export default async function AdminPage() {
                 {orders.map((order) => (
                   <div key={order.id}>
                     <span><strong>{order.description}</strong><small>{order.email ?? order.mollie_payment_id}</small></span>
-                    <span><strong>{moneyFormatter.format(Number(order.amount_cents) / 100)}</strong><small>{order.status}</small></span>
+                    <span><strong>{moneyFormatter.format(Number(order.amount_cents) / 100)}</strong><small>{orderStatusLabels[order.status] ?? order.status}</small></span>
                   </div>
                 ))}
               </div>

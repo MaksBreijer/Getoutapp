@@ -7,7 +7,7 @@ import styles from "./contact.module.css";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact the GetOut team.",
+  description: "Neem contact op met het GetOut-team.",
 };
 
 export default function ContactPage() {
@@ -18,18 +18,18 @@ export default function ContactPage() {
           <Image src="/getout-logo.png" alt="GetOut" width={52} height={52} />
           <strong>GetOut</strong>
         </Link>
-        <Link className={styles.back} href="/">BACK HOME <span>↗</span></Link>
+        <Link className={styles.back} href="/">TERUG NAAR HOME <span>↗</span></Link>
       </header>
 
       <section className={styles.content}>
         <div className={styles.intro}>
           <p>CONTACT · GETOUT</p>
-          <h1>Let’s get you<br /><em>out of bed.</em></h1>
-          <span>Questions about the app, the tag, your founding-list signup, or something else? Send us a message.</span>
-          <small>Replies go directly to the email address you enter.</small>
+          <h1>Wij helpen je<br /><em>uit bed.</em></h1>
+          <span>Een vraag over de app, de tag, je inschrijving of iets anders? Stuur ons een bericht.</span>
+          <small>Ons antwoord gaat rechtstreeks naar het e-mailadres dat je invult.</small>
         </div>
         <div className={styles.formCard}>
-          <p>YOUR MESSAGE</p>
+          <p>JOUW BERICHT</p>
           <ContactForm />
         </div>
       </section>
