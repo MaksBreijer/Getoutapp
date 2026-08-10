@@ -303,7 +303,14 @@ export default function Home() {
       <footer>
         <div className="shell footer-main">
           <div className="footer-brand">
-            <span>Get<br />Out</span>
+            <Image
+              className="footer-logo"
+              src="/getout-logo.png"
+              alt="GetOut"
+              width={415}
+              height={415}
+              sizes="90px"
+            />
             <p>The iPhone alarm<br />you finish across the room.</p>
           </div>
           <div className="footer-links">
