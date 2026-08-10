@@ -1,12 +1,14 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
 
 import styles from "../admin.module.css";
 
 export function AdminLoginForm() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
-  const [sent, setSent] = useState(false);
+  const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -23,6 +25,7 @@ export function AdminLoginForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email,
+          password,
           website: formData.get("website"),
         }),
       });
@@ -32,7 +35,8 @@ export function AdminLoginForm() {
         throw new Error(result.error ?? "Inloggen is niet gelukt.");
       }
 
-      setSent(true);
+      router.replace("/admin");
+      router.refresh();
     } catch (submitError) {
       setError(
         submitError instanceof Error
@@ -42,18 +46,6 @@ export function AdminLoginForm() {
     } finally {
       setSubmitting(false);
     }
-  }
-
-  if (sent) {
-    return (
-      <div className={styles.loginSuccess} role="status">
-        <span>✓</span>
-        <div>
-          <strong>Controleer je inbox</strong>
-          <p>Als dit adres beheerder is, ontvang je nu een veilige inloglink.</p>
-        </div>
-      </div>
-    );
   }
 
   return (
@@ -70,12 +62,25 @@ export function AdminLoginForm() {
         disabled={submitting}
         required
       />
+      <label htmlFor="admin-password">Wachtwoord</label>
+      <input
+        id="admin-password"
+        type="password"
+        value={password}
+        onChange={(event) => setPassword(event.target.value)}
+        placeholder="Vul je wachtwoord in"
+        autoComplete="current-password"
+        minLength={8}
+        maxLength={128}
+        disabled={submitting}
+        required
+      />
       <label className={styles.honeypot} aria-hidden="true">
         Website
         <input name="website" type="text" tabIndex={-1} autoComplete="off" />
       </label>
       <button type="submit" disabled={submitting}>
-        {submitting ? "LINK VERSTUREN…" : "STUUR INLOGLINK"} <span>↗</span>
+        {submitting ? "INLOGGEN…" : "INLOGGEN"} <span>↗</span>
       </button>
       {error ? <p className={styles.formError} role="alert">{error}</p> : null}
     </form>

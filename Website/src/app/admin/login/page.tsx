@@ -27,12 +27,12 @@ export default async function AdminLoginPage({
         <p className={styles.eyebrow}>BEVEILIGD BEHEER</p>
         <h1>Alles op één plek.</h1>
         <p className={styles.loginIntro}>
-          Ontvang een eenmalige inloglink. Alleen goedgekeurde GetOut-adressen
-          krijgen toegang.
+          Log in met je e-mailadres en wachtwoord. Alleen de twee goedgekeurde
+          GetOut-adressen krijgen toegang.
         </p>
         {params.error ? (
           <p className={styles.loginNotice} role="alert">
-            Deze link is verlopen of ongeldig. Vraag hieronder een nieuwe aan.
+            Je sessie is verlopen. Log hieronder opnieuw in.
           </p>
         ) : null}
         <AdminLoginForm />
