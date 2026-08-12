@@ -128,7 +128,7 @@ export default async function AdminPage() {
         ) : null}
 
         <section className={styles.statsGrid} aria-label="Samenvatting">
-          <article><span>INSCHRIJVINGEN</span><strong>{signupsResult.count ?? signups.length}</strong><small>Founding list</small></article>
+          <article><span>INSCHRIJVINGEN</span><strong>{signupsResult.count ?? signups.length}</strong><small>Eerste oplage</small></article>
           <article><span>NIEUWE BERICHTEN</span><strong>{newMessages}</strong><small>{messagesResult.count ?? messages.length} totaal</small></article>
           <article><span>BETAALDE ORDERS</span><strong>{paidOrders.length}</strong><small>{ordersResult.count ?? orders.length} totaal</small></article>
           <article className={styles.orangeStat}><span>OMZET</span><strong>{moneyFormatter.format(revenueCents / 100)}</strong><small>Betaalde Mollie-orders</small></article>
@@ -148,8 +148,8 @@ export default async function AdminPage() {
           </article>
           <article>
             <div><i className={mollieConfigured ? styles.onlineDot : styles.waitingDot} /><span>MOLLIE</span></div>
-            <strong>{mollieConfigured ? "Klaar voor webhooks" : "Wacht op koppeling"}</strong>
-            <p>{mollieConfigured ? "Betalingen worden door Mollie geverifieerd." : "Voeg later de Mollie live-key en definitieve prijs toe."}</p>
+            <strong>{mollieConfigured ? "Klaar voor betalingsupdates" : "Wacht op koppeling"}</strong>
+            <p>{mollieConfigured ? "Betalingen worden door Mollie gecontroleerd." : "Voeg later de live-sleutel van Mollie en de definitieve prijs toe."}</p>
             <a href="https://my.mollie.com/dashboard" target="_blank" rel="noreferrer">Open Mollie ↗</a>
           </article>
         </section>

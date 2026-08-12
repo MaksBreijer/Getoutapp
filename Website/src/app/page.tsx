@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+} from "@/lib/site";
+
 import { SignupForm } from "./signup-form";
 
 export const metadata: Metadata = {
-  title: "GetOut — De uitknop van je wekker hangt ergens anders",
-  description:
-    "GetOut is de iPhone-wekker die actief blijft tot je een gekoppelde NFC-tag buiten bereik van je bed scant.",
+  title: { absolute: SITE_TITLE },
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
 };
 
 const steps = [
@@ -20,14 +28,14 @@ const steps = [
     number: "02",
     verb: "Plaatsen",
     title: "Plaats de tag ergens anders",
-    copy: "Bevestig hem bij de badkamerspiegel, het koffiezetapparaat of waar jouw dag moet beginnen.",
+    copy: "Bevestig de tag bij de badkamerspiegel, het koffiezetapparaat of op een andere plek waar jouw dag begint.",
     glyph: "24 STAPPEN",
   },
   {
     number: "03",
     verb: "Scannen",
-    title: "Rond het opstaan af",
-    copy: "Loop naar de gekoppelde tag en scan hem. Tegen de tijd dat de wekker stopt, ben jij al uit bed.",
+    title: "Scan de NFC-tag",
+    copy: "Loop naar de gekoppelde tag en scan hem met je iPhone. Als de wekker stopt, ben jij al uit bed.",
     glyph: "SCAN",
   },
 ];
@@ -35,29 +43,98 @@ const steps = [
 const engineering = [
   {
     number: "01",
-    title: "Ingebouwde iPhone-wekkers",
-    copy: "Gebouwd op het wekkersysteem van Apple, zodat meldingen door Stille modus en Focus heen kunnen komen.",
+    title: "Ontworpen voor iPhone",
+    copy: "Gebouwd rond de wekkerfuncties van Apple, zodat je alarm ook hoorbaar kan zijn wanneer Stille modus of Focus actief is.",
   },
   {
     number: "02",
     title: "Extra zekerheid",
-    copy: "Een gestopte melding betekent niet automatisch dat je weksessie klaar is.",
+    copy: "Druk je de melding weg, dan blijft je weksessie actief totdat je de gekoppelde tag scant.",
   },
   {
     number: "03",
     title: "Strikte modus",
-    copy: "Bescherm ingestelde wekkers tegen slaperig aanpassen, uitschakelen of verwijderen in de app.",
+    copy: "Voorkom dat je een ingestelde wekker half slapend aanpast, uitschakelt of verwijdert in de app.",
   },
   {
     number: "04",
-    title: "Focusblokkade",
-    copy: "Blokkeer afleidende apps optioneel tijdens de eerste minuten van je ochtend.",
+    title: "Minder afleiding",
+    copy: "Blokkeer desgewenst afleidende apps tijdens de eerste minuten van je ochtend.",
   },
 ];
+
+const faqs = [
+  {
+    question: "Heb ik de officiële GetOut-tag nodig?",
+    answer:
+      "GetOut is ontworpen voor ondersteunde NFC-tags. De officiële GetOut-tag is getest, herkenbaar vormgegeven en direct klaar om te bevestigen.",
+  },
+  {
+    question: "Waar kan ik de tag het beste plaatsen?",
+    answer:
+      "Kies een plek waar je ochtendroutine begint, bijvoorbeeld bij de badkamerspiegel, op de koelkast of naast het koffiezetapparaat. Het belangrijkste is dat de tag niet naast je bed hangt.",
+  },
+  {
+    question: "Werkt GetOut ook op Android?",
+    answer:
+      "De eerste versie wordt ontwikkeld voor iPhone met iOS 26 of nieuwer. Android wordt op dit moment niet ondersteund.",
+  },
+  {
+    question: "Is de wekker echt onmogelijk te stoppen?",
+    answer:
+      "Geen enkele externe iPhone-app kan voorkomen dat de eigenaar een app verwijdert, toestemmingen wijzigt of het apparaat uitschakelt. GetOut maakt het wel veel moeilijker om je wekker half slapend weg te drukken: de weksessie blijft actief totdat de gekoppelde tag is gecontroleerd.",
+  },
+  {
+    question: "Welke gegevens bewaart de app van mijn tag?",
+    answer:
+      "GetOut bewaart een niet-omkeerbare digitale vingerafdruk van de tagcode. De oorspronkelijke tagcode en persoonlijke informatie worden hiervoor niet opgeslagen.",
+  },
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/getout-logo.png`,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      description: SITE_DESCRIPTION,
+      inLanguage: "nl-NL",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#veelgestelde-vragen`,
+      inLanguage: "nl-NL",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    },
+  ],
+};
 
 export default function Home() {
   return (
     <main id="top">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="announcement">
         <span>DE EERSTE OPLAGE KOMT ERAAN</span>
         <i />
@@ -84,7 +161,7 @@ export default function Home() {
 
           <div className="nav-links">
             <a href="#how">Hoe het werkt</a>
-            <a href="#product">GetOut Tag</a>
+            <a href="#product">GetOut-tag</a>
             <a href="#different">Waarom GetOut</a>
             <a href="#faq">FAQ</a>
           </div>
@@ -95,26 +172,26 @@ export default function Home() {
 
       <section className="hero shell" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="kicker"><span /> DE FYSIEKE WEKKER VOOR IPHONE</p>
+          <p className="kicker"><span /> DE WEKKER DIE JE UIT BED LAAT KOMEN</p>
           <h1 id="hero-title">De <em>uitknop</em> van je wekker hangt ergens anders.</h1>
           <p className="hero-lede">
-            GetOut blijft actief tot je naar een gekoppelde tag loopt en hem scant. Geen puzzel in bed. Geen slaperige discussie. Gewoon: voeten op de vloer.
+            GetOut is een wekker-app voor iPhone. De wekker stopt pas als je uit bed bent, naar de gekoppelde NFC-tag bent gelopen en die scant. Geen puzzels. Geen discussie. Gewoon: voeten op de vloer.
           </p>
           <div className="hero-actions">
             <a className="button primary-button" href="#drop">Meld je aan voor de eerste oplage <span>↗</span></a>
             <a className="watch-link" href="#how"><span aria-hidden="true">▶</span> Bekijk hoe het werkt</a>
           </div>
           <div className="hero-trust">
-            <div><strong>iOS 26+</strong><small>NATIEVE IPHONE-APP</small></div>
-            <div><strong>NFC</strong><small>FYSIEKE WAKKER-WORDEN-SLEUTEL</small></div>
-            <div><strong>1×</strong><small>EENMALIGE AANKOOP</small></div>
+            <div><strong>iOS 26+</strong><small>WEKKER-APP VOOR IPHONE</small></div>
+            <div><strong>NFC</strong><small>TAG ZONDER BATTERIJ</small></div>
+            <div><strong>1×</strong><small>GEEN MAANDELIJKSE KOSTEN</small></div>
           </div>
         </div>
 
         <div className="hero-media">
           <Image
             src="/getout-hero-mockup-v2.png"
-            alt="Een iPhone scant een oranje GetOut Tag naast een wastafel"
+            alt="Een iPhone scant een oranje GetOut-tag naast een wastafel"
             fill
             priority
             sizes="(max-width: 1060px) 100vw, 57vw"
@@ -135,10 +212,10 @@ export default function Home() {
       <section className="manifesto shell section" aria-labelledby="manifesto-title">
         <p className="section-index"><span>01</span> HET PROBLEEM</p>
         <div className="manifesto-grid">
-          <h2 id="manifesto-title">Wilskracht is een waardeloze <em>wekkerfunctie.</em></h2>
+          <h2 id="manifesto-title">Wilskracht is geen betrouwbare <em>wekkerfunctie.</em></h2>
           <div className="manifesto-copy">
             <p>Je avondzelf wil echt opstaan. Je ochtendzelf is half in slaap, heeft de uitknop in de hand en is verrassend goed in smoesjes bedenken.</p>
-            <p>GetOut haalt die beslissing uit bed. De fysieke tag wordt het einde van je wekker en het begin van je ochtend.</p>
+            <p>GetOut haalt die beslissing weg bij je bed. De NFC-tag wordt het eindpunt van je wekker en het begin van je ochtend.</p>
           </div>
         </div>
 
@@ -153,7 +230,7 @@ export default function Home() {
             <div className="choice-head"><span>GETOUT</span><b>FYSIEK AFRONDEN</b></div>
             <strong className="choice-time">07:00</strong>
             <div className="distance-line"><i /><span>BED</span><em>24 STAPPEN</em><span>TAG</span><i /></div>
-            <div className="getout-stop"><span>SCAN TAG</span><small>IN DE BADKAMER</small></div>
+            <div className="getout-stop"><span>SCAN DE TAG</span><small>IN DE BADKAMER</small></div>
             <p>Beslissing de avond ervoor genomen.<br />Je ochtend is al in beweging.</p>
           </article>
         </div>
@@ -164,7 +241,7 @@ export default function Home() {
           <p className="section-index dark-index"><span>02</span> HOE HET WERKT</p>
           <div className="how-heading">
             <h2 id="how-title">Drie stappen.<br /><em>Geen discussie.</em></h2>
-            <p>Stel het systeem één keer in. Als de wekker gaat, ligt de route uit bed al vast.</p>
+            <p>Stel GetOut één keer in. Zodra de wekker gaat, ligt je route uit bed al vast.</p>
           </div>
 
           <div className="steps">
@@ -184,12 +261,12 @@ export default function Home() {
       </section>
 
       <section className="product shell section" id="product" aria-labelledby="product-title">
-        <p className="section-index"><span>03</span> DE GETOUT TAG</p>
+        <p className="section-index"><span>03</span> DE GETOUT-TAG</p>
         <div className="product-grid">
           <div className="product-image-wrap">
             <Image
               src="/getout-tag-mockup-v2.png"
-              alt="Productconcept van de oranje GetOut NFC-tag, bevestigingspad en crèmekleurige verpakking"
+              alt="Productconcept van de oranje GetOut NFC-tag, bevestigingsstrip en crèmekleurige verpakking"
               fill
               sizes="(max-width: 760px) 100vw, 53vw"
             />
@@ -198,14 +275,14 @@ export default function Home() {
           </div>
 
           <div className="product-panel">
-            <p className="kicker"><span /> EEN KLEIN OBJECT MET ÉÉN TAAK</p>
+            <p className="kicker"><span /> EEN KLEINE TAG MET ÉÉN DUIDELIJKE TAAK</p>
             <h2 id="product-title">Plaats de uitknop <em>waar jij wakker wilt worden.</em></h2>
-            <p className="product-lede">Koppel de tag één keer, geef hem een vaste plek en laat afstand doen wat motivatie niet kan.</p>
+            <p className="product-lede">Koppel de NFC-tag eenmalig, geef hem een vaste plek en laat afstand doen wat motivatie niet voor elkaar krijgt.</p>
 
             <div className="included-list">
-              <div><span>✓</span><p><strong>Officiële GetOut Tag</strong><small>Concept: 40 mm, batterijloze NFC</small></p></div>
-              <div><span>✓</span><p><strong>Bevestigingspad</strong><small>Voor badkamer, keuken of hal</small></p></div>
-              <div><span>✓</span><p><strong>Toegang tot de GetOut-app</strong><small>Ontworpen als eenmalige aankoop</small></p></div>
+              <div><span>✓</span><p><strong>Officiële GetOut-tag</strong><small>Concept: 40 mm, NFC zonder batterij</small></p></div>
+              <div><span>✓</span><p><strong>Verwijderbare bevestiging</strong><small>Voor de badkamer, keuken of hal</small></p></div>
+              <div><span>✓</span><p><strong>Toegang tot de GetOut-app</strong><small>Bedoeld als eenmalige aankoop</small></p></div>
             </div>
 
             <div className="offer-card">
@@ -243,7 +320,7 @@ export default function Home() {
             ))}
           </div>
 
-          <p className="honesty-line">Ontworpen om slaperig uitschakelen tegen te gaan, zonder onmogelijke beloftes over handelingen op apparaat- of iOS-niveau.</p>
+          <p className="honesty-line">Ontworpen om half slapend uitschakelen tegen te gaan, zonder onmogelijke beloftes over wat een externe app op iPhone kan blokkeren.</p>
         </div>
       </section>
 
@@ -253,7 +330,7 @@ export default function Home() {
           <span className="promise-sun" aria-hidden="true">◒</span>
           <h2 id="promise-title">Je hebt niet meer motivatie nodig.<br /><em>Je hebt minder discussie nodig.</em></h2>
           <p>Voor mensen die hun wekker met goede bedoelingen zetten en zichzelf om 07:00 uur nét iets te goed kennen.</p>
-          <small>NO SNOOZE CLUB · REGEL № 01</small>
+          <small>GETOUT · OCHTENDREGEL № 01</small>
         </div>
       </section>
 
@@ -265,26 +342,12 @@ export default function Home() {
             <p>Eerlijke antwoorden over ondersteuning, plaatsing en hoe GetOut werkt.</p>
           </div>
           <div className="faq-list">
-            <details>
-              <summary>Heb ik de officiële GetOut Tag nodig?<span>+</span></summary>
-              <p>GetOut is ontworpen voor ondersteunde NFC-tags. De officiële tag is getest, voorzien van GetOut-branding en direct klaar om te bevestigen.</p>
-            </details>
-            <details>
-              <summary>Waar kan ik de tag het beste plaatsen?<span>+</span></summary>
-              <p>Kies een plek waar je routine begint: bij de badkamerspiegel, op de koelkast of naast het koffiezetapparaat. Het belangrijkste is dat de tag niet naast je bed hangt.</p>
-            </details>
-            <details>
-              <summary>Werkt GetOut ook op Android?<span>+</span></summary>
-              <p>De eerste versie is gemaakt voor een iPhone met iOS 26 of nieuwer. Android wordt op dit moment niet ondersteund.</p>
-            </details>
-            <details>
-              <summary>Is de wekker echt onmogelijk te stoppen?<span>+</span></summary>
-              <p>Geen enkele externe iPhone-app kan uitschakelen, verwijderen, toestemmingswijzigingen of andere handelingen van de eigenaar voorkomen. GetOut maakt slaperig wegdrukken moeilijker en houdt de weksessie actief tot de gekoppelde tag is gecontroleerd.</p>
-            </details>
-            <details>
-              <summary>Welke gegevens bewaart de app van mijn tag?<span>+</span></summary>
-              <p>GetOut bewaart een niet-omkeerbare digitale vingerafdruk van de tagcode, niet de oorspronkelijke code of persoonlijke informatie.</p>
-            </details>
+            {faqs.map((faq) => (
+              <details key={faq.question}>
+                <summary>{faq.question}<span>+</span></summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
@@ -294,7 +357,7 @@ export default function Home() {
         <div className="shell drop-inner">
           <p className="kicker"><span /> DE EERSTE OPLAGE</p>
           <h2 id="drop-title">Morgenochtend<br />begint <em>vanavond.</em></h2>
-          <p>Meld je aan voor lanceringsnieuws, toegang tot de app en de eerste release van de officiële GetOut Tags.</p>
+          <p>Meld je aan voor nieuws over de lancering, toegang tot de app en de eerste oplage van de officiële GetOut-tag.</p>
           <SignupForm />
           <small>GEEN NEPPE AFTELKLOK. GEEN SPAM. ALLEEN GETOUT-NIEUWS.</small>
         </div>
@@ -311,16 +374,16 @@ export default function Home() {
               height={415}
               sizes="90px"
             />
-            <p>De iPhone-wekker<br />die je aan de andere kant van de kamer stopt.</p>
+            <p>De NFC-wekker voor iPhone<br />die je aan de andere kant van de kamer stopt.</p>
           </div>
           <div className="footer-links">
-            <div><strong>PRODUCT</strong><a href="#how">Hoe het werkt</a><a href="#product">GetOut Tag</a><a href="#different">Waarom GetOut</a></div>
+            <div><strong>PRODUCT</strong><a href="#how">Hoe het werkt</a><a href="#product">GetOut-tag</a><a href="#different">Waarom GetOut</a></div>
             <div><strong>HELP</strong><a href="#faq">FAQ</a><a href="#drop">Eerste oplage</a><a href="/admin">Dashboard</a><a href="#top">Terug naar boven</a></div>
-            <div><strong>JURIDISCH</strong><a href="#top">Privacy</a><a href="#top">Voorwaarden</a><a href="/contact">Contact</a></div>
+            <div><strong>CONTACT</strong><a href="/contact">Neem contact op</a><a href="#faq">Veelgestelde vragen</a></div>
           </div>
         </div>
         <div className="shell footer-bottom">
-          <span>© 2026 GETOUT</span><span>NOSNOOZECLUB.COM</span><span>AMSTERDAM, NL</span>
+          <span>© 2026 GETOUT</span><span>TAPTOWAKE.COM</span><span>AMSTERDAM, NL</span>
         </div>
       </footer>
     </main>

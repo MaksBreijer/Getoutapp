@@ -48,7 +48,7 @@ export function SignupForm() {
     return (
       <div className="signup-success" role="status">
         <span>✓</span>
-        <div><strong>Je staat op de lijst.</strong><small>Welkom bij de No Snooze Club.</small></div>
+        <div><strong>Je staat op de lijst.</strong><small>Welkom bij GetOut.</small></div>
       </div>
     );
   }

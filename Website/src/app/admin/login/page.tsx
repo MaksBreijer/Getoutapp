@@ -27,8 +27,8 @@ export default async function AdminLoginPage({
         <p className={styles.eyebrow}>BEVEILIGD BEHEER</p>
         <h1>Alles op één plek.</h1>
         <p className={styles.loginIntro}>
-          Log in met je e-mailadres en wachtwoord. Alleen de twee goedgekeurde
-          GetOut-adressen krijgen toegang.
+          Log in met je e-mailadres en wachtwoord. Alleen goedgekeurde
+          GetOut-beheerders krijgen toegang.
         </p>
         {params.error ? (
           <p className={styles.loginNotice} role="alert">
