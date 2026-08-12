@@ -8,6 +8,7 @@ import {
   SITE_URL,
 } from "@/lib/site";
 
+import { AlarmDemo, SiteInteractions } from "./site-interactions";
 import { SignupForm } from "./signup-form";
 
 export const metadata: Metadata = {
@@ -129,6 +130,7 @@ const structuredData = {
 export default function Home() {
   return (
     <main id="top">
+      <SiteInteractions />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -171,7 +173,7 @@ export default function Home() {
       </header>
 
       <section className="hero shell" aria-labelledby="hero-title">
-        <div className="hero-copy">
+        <div className="hero-copy" data-reveal>
           <p className="kicker"><span /> DE WEKKER DIE JE UIT BED LAAT KOMEN</p>
           <h1 id="hero-title">De <em>uitknop</em> van je wekker hangt ergens anders.</h1>
           <p className="hero-lede">
@@ -188,7 +190,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="hero-media">
+        <div className="hero-media" data-reveal>
           <Image
             src="/getout-hero-mockup-v2.png"
             alt="Een iPhone scant een oranje GetOut-tag naast een wastafel"
@@ -211,7 +213,7 @@ export default function Home() {
 
       <section className="manifesto shell section" aria-labelledby="manifesto-title">
         <p className="section-index"><span>01</span> HET PROBLEEM</p>
-        <div className="manifesto-grid">
+        <div className="manifesto-grid" data-reveal>
           <h2 id="manifesto-title">Wilskracht is geen betrouwbare <em>wekkerfunctie.</em></h2>
           <div className="manifesto-copy">
             <p>Je avondzelf wil echt opstaan. Je ochtendzelf is half in slaap, heeft de uitknop in de hand en is verrassend goed in smoesjes bedenken.</p>
@@ -220,13 +222,13 @@ export default function Home() {
         </div>
 
         <div className="choice-grid">
-          <article className="choice-card muted-choice">
+          <article className="choice-card muted-choice" data-reveal>
             <div className="choice-head"><span>GEWONE WEKKER</span><b>TE MAKKELIJK</b></div>
             <strong className="choice-time">07:00</strong>
             <div className="ordinary-stop"><span>STOP</span><small>ÉÉN TIK VANUIT BED</small></div>
             <p>Beslissing genomen terwijl je half slaapt.<br />Je ochtend opnieuw uitgesteld.</p>
           </article>
-          <article className="choice-card getout-choice">
+          <article className="choice-card getout-choice" data-reveal>
             <div className="choice-head"><span>GETOUT</span><b>FYSIEK AFRONDEN</b></div>
             <strong className="choice-time">07:00</strong>
             <div className="distance-line"><i /><span>BED</span><em>24 STAPPEN</em><span>TAG</span><i /></div>
@@ -239,14 +241,16 @@ export default function Home() {
       <section className="how section" id="how" aria-labelledby="how-title">
         <div className="shell">
           <p className="section-index dark-index"><span>02</span> HOE HET WERKT</p>
-          <div className="how-heading">
+          <div className="how-heading" data-reveal>
             <h2 id="how-title">Drie stappen.<br /><em>Geen discussie.</em></h2>
             <p>Stel GetOut één keer in. Zodra de wekker gaat, ligt je route uit bed al vast.</p>
           </div>
 
+          <AlarmDemo />
+
           <div className="steps">
             {steps.map((step) => (
-              <article className="step-card" key={step.number}>
+              <article className="step-card" key={step.number} data-reveal>
                 <div className="step-meta"><span>{step.number}</span><b>{step.verb}</b></div>
                 <div className={`step-art step-art-${step.number}`} aria-hidden="true">
                   <div className="step-rings"><i /><i /><i /></div>
@@ -263,7 +267,7 @@ export default function Home() {
       <section className="product shell section" id="product" aria-labelledby="product-title">
         <p className="section-index"><span>03</span> DE GETOUT-TAG</p>
         <div className="product-grid">
-          <div className="product-image-wrap">
+          <div className="product-image-wrap" data-reveal>
             <Image
               src="/getout-tag-mockup-v2.png"
               alt="Productconcept van de oranje GetOut NFC-tag, bevestigingsstrip en crèmekleurige verpakking"
@@ -274,7 +278,7 @@ export default function Home() {
             <div className="product-note note-mount"><span>02</span> VERWIJDERBARE BEVESTIGING</div>
           </div>
 
-          <div className="product-panel">
+          <div className="product-panel" data-reveal>
             <p className="kicker"><span /> EEN KLEINE TAG MET ÉÉN DUIDELIJKE TAAK</p>
             <h2 id="product-title">Plaats de uitknop <em>waar jij wakker wilt worden.</em></h2>
             <p className="product-lede">Koppel de NFC-tag eenmalig, geef hem een vaste plek en laat afstand doen wat motivatie niet voor elkaar krijgt.</p>
@@ -297,7 +301,7 @@ export default function Home() {
       <section className="different section" id="different" aria-labelledby="different-title">
         <div className="shell">
           <p className="section-index dark-index"><span>04</span> WAAROM GETOUT</p>
-          <div className="different-heading">
+          <div className="different-heading" data-reveal>
             <div>
               <p className="kicker orange-kicker"><span /> MEER DAN ALLEEN EEN NFC-TAG</p>
               <h2 id="different-title">Gemaakt voor het moment waarop je motivatie <em>nog slaapt.</em></h2>
@@ -312,7 +316,7 @@ export default function Home() {
 
           <div className="engineering-grid">
             {engineering.map((feature) => (
-              <article key={feature.number}>
+              <article key={feature.number} data-reveal>
                 <span>{feature.number}</span>
                 <h3>{feature.title}</h3>
                 <p>{feature.copy}</p>
@@ -326,7 +330,7 @@ export default function Home() {
 
       <section className="promise shell section" aria-labelledby="promise-title">
         <p className="section-index"><span>05</span> DE GETOUT-BELOFTE</p>
-        <div className="promise-inner">
+        <div className="promise-inner" data-reveal>
           <span className="promise-sun" aria-hidden="true">◒</span>
           <h2 id="promise-title">Je hebt niet meer motivatie nodig.<br /><em>Je hebt minder discussie nodig.</em></h2>
           <p>Voor mensen die hun wekker met goede bedoelingen zetten en zichzelf om 07:00 uur nét iets te goed kennen.</p>
@@ -336,7 +340,7 @@ export default function Home() {
 
       <section className="faq shell section" id="faq" aria-labelledby="faq-title">
         <p className="section-index"><span>06</span> VEELGESTELDE VRAGEN</p>
-        <div className="faq-grid">
+        <div className="faq-grid" data-reveal>
           <div>
             <h2 id="faq-title">Voordat je<br /><em>de wekker zet.</em></h2>
             <p>Eerlijke antwoorden over ondersteuning, plaatsing en hoe GetOut werkt.</p>
@@ -354,7 +358,7 @@ export default function Home() {
 
       <section className="drop" id="drop" aria-labelledby="drop-title">
         <div className="drop-sun" aria-hidden="true" />
-        <div className="shell drop-inner">
+        <div className="shell drop-inner" data-reveal>
           <p className="kicker"><span /> DE EERSTE OPLAGE</p>
           <h2 id="drop-title">Morgenochtend<br />begint <em>vanavond.</em></h2>
           <p>Meld je aan voor nieuws over de lancering, toegang tot de app en de eerste oplage van de officiële GetOut-tag.</p>
