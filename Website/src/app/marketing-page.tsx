@@ -7,6 +7,7 @@ import {
   SITE_URL,
 } from "@/lib/site";
 
+import { AppPreview } from "./app-preview";
 import { AlarmDemo, SiteInteractions } from "./site-interactions";
 import { SignupForm } from "./signup-form";
 
@@ -104,6 +105,7 @@ export function MarketingPage({ locale }: { locale: "en" | "nl" }) {
 
           <div className="nav-links">
             <a href="#how">{t("How it works", "Hoe het werkt")}</a>
+            <a href="#app">{t("The app", "De app")}</a>
             <a href="#product">{t("GetOut tag", "GetOut-tag")}</a>
             <a href="#different">{t("Why GetOut", "Waarom GetOut")}</a>
             <a href="#faq">FAQ</a>
@@ -223,8 +225,19 @@ export function MarketingPage({ locale }: { locale: "en" | "nl" }) {
         </div>
       </section>
 
+      <section className="app-showcase shell section" id="app" aria-labelledby="app-title">
+        <p className="section-index"><span>03</span> {t("INSIDE THE APP", "IN DE APP")}</p>
+        <div className="app-showcase-heading" data-reveal>
+          <h2 id="app-title">
+            {isDutch ? <>Zo ziet <em>opstaan</em> eruit.</> : <>This is what <em>getting up</em> looks like.</>}
+          </h2>
+          <p>{t("Explore real screens from the current GetOut build—from reclaiming lost mornings to setting your first alarm.", "Bekijk echte schermen uit de huidige GetOut-versie: van verloren ochtenden terugwinnen tot je eerste wekker instellen.")}</p>
+        </div>
+        <AppPreview locale={locale} />
+      </section>
+
       <section className="product shell section" id="product" aria-labelledby="product-title">
-        <p className="section-index"><span>03</span> {t("THE GETOUT TAG", "DE GETOUT-TAG")}</p>
+        <p className="section-index"><span>04</span> {t("THE GETOUT TAG", "DE GETOUT-TAG")}</p>
         <div className="product-grid">
           <div className="product-image-wrap" data-reveal>
             <Image
@@ -261,7 +274,7 @@ export function MarketingPage({ locale }: { locale: "en" | "nl" }) {
 
       <section className="different section" id="different" aria-labelledby="different-title">
         <div className="shell">
-          <p className="section-index dark-index"><span>04</span> {t("WHY GETOUT", "WAAROM GETOUT")}</p>
+          <p className="section-index dark-index"><span>05</span> {t("WHY GETOUT", "WAAROM GETOUT")}</p>
           <div className="different-heading" data-reveal>
             <div>
               <p className="kicker orange-kicker"><span /> {t("MORE THAN JUST A TAG", "MEER DAN ALLEEN EEN TAG")}</p>
@@ -292,7 +305,7 @@ export function MarketingPage({ locale }: { locale: "en" | "nl" }) {
       </section>
 
       <section className="promise shell section" aria-labelledby="promise-title">
-        <p className="section-index"><span>05</span> {t("THE GETOUT PROMISE", "DE GETOUT-BELOFTE")}</p>
+        <p className="section-index"><span>06</span> {t("THE GETOUT PROMISE", "DE GETOUT-BELOFTE")}</p>
         <div className="promise-inner" data-reveal>
           <span className="promise-sun" aria-hidden="true">◒</span>
           <h2 id="promise-title">{t("You do not need more motivation.", "Je hebt niet meer motivatie nodig.")}<br /><em>{t("You need less debate.", "Je hebt minder discussie nodig.")}</em></h2>
@@ -302,7 +315,7 @@ export function MarketingPage({ locale }: { locale: "en" | "nl" }) {
       </section>
 
       <section className="faq shell section" id="faq" aria-labelledby="faq-title">
-        <p className="section-index"><span>06</span> {t("FREQUENTLY ASKED QUESTIONS", "VEELGESTELDE VRAGEN")}</p>
+        <p className="section-index"><span>07</span> {t("FREQUENTLY ASKED QUESTIONS", "VEELGESTELDE VRAGEN")}</p>
         <div className="faq-grid" data-reveal>
           <div>
             <h2 id="faq-title">{t("Before you", "Voordat je")}<br /><em>{t("set the alarm.", "de wekker zet.")}</em></h2>
@@ -344,7 +357,7 @@ export function MarketingPage({ locale }: { locale: "en" | "nl" }) {
             <p>{t("The alarm for iPhone", "De wekker voor iPhone")}<br />{t("that you stop from across the room.", "die je aan de andere kant van de kamer stopt.")}</p>
           </div>
           <div className="footer-links">
-            <div><strong>PRODUCT</strong><a href="#how">{t("How it works", "Hoe het werkt")}</a><a href="#product">{t("GetOut tag", "GetOut-tag")}</a><a href="#different">{t("Why GetOut", "Waarom GetOut")}</a></div>
+            <div><strong>PRODUCT</strong><a href="#how">{t("How it works", "Hoe het werkt")}</a><a href="#app">{t("Inside the app", "In de app")}</a><a href="#product">{t("GetOut tag", "GetOut-tag")}</a><a href="#different">{t("Why GetOut", "Waarom GetOut")}</a></div>
             <div><strong>HELP</strong><a href="#faq">FAQ</a><a href="#drop">{t("First drop", "Eerste oplage")}</a><a href="/admin">Dashboard</a><a href="#top">{t("Back to top", "Terug naar boven")}</a></div>
             <div><strong>CONTACT</strong><a href={isDutch ? "/nl/contact" : "/contact"}>{t("Contact us", "Neem contact op")}</a><a href="#faq">{t("Frequently asked questions", "Veelgestelde vragen")}</a></div>
           </div>

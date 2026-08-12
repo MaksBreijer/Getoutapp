@@ -59,7 +59,7 @@ export function SiteInteractions() {
       revealElements.forEach((element) => revealObserver?.observe(element));
     }
 
-    const sectionIds = ["how", "product", "different", "faq", "drop"];
+    const sectionIds = ["how", "app", "product", "different", "faq", "drop"];
     const navigationLinks = Array.from(
       document.querySelectorAll<HTMLAnchorElement>(".nav-links a[href^='#']"),
     );
