@@ -4,14 +4,14 @@ import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${SITE_NAME} — wekker voor iPhone`,
+    name: `${SITE_NAME} — alarm for iPhone`,
     short_name: SITE_NAME,
     description: SITE_DESCRIPTION,
     start_url: "/",
     display: "standalone",
     background_color: "#f4f0e6",
     theme_color: "#f87836",
-    lang: "nl-NL",
+    lang: "en",
     icons: [
       {
         src: "/icon.png",

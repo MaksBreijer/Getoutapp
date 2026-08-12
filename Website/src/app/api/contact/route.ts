@@ -22,10 +22,12 @@ function escapeHtml(value: string) {
 }
 
 export async function POST(request: Request) {
+  let isDutch = request.headers.get("accept-language")?.toLowerCase().startsWith("nl") ?? false;
+  const localized = (english: string, dutch: string) => isDutch ? dutch : english;
   const contentLength = Number(request.headers.get("content-length") ?? 0);
 
   if (contentLength > 20_000) {
-    return Response.json({ error: "De aanvraag is te groot." }, { status: 413 });
+    return Response.json({ error: localized("The request is too large.", "De aanvraag is te groot.") }, { status: 413 });
   }
 
   let body: Record<string, unknown>;
@@ -33,8 +35,10 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return Response.json({ error: "Ongeldige aanvraag." }, { status: 400 });
+    return Response.json({ error: localized("Invalid request.", "Ongeldige aanvraag.") }, { status: 400 });
   }
+
+  isDutch = body.locale === "nl";
 
   if (typeof body.website === "string" && body.website.length > 0) {
     return Response.json({ ok: true });
@@ -46,20 +50,20 @@ export async function POST(request: Request) {
   const message = typeof body.message === "string" ? body.message.trim() : "";
 
   if (name.length < 2 || name.length > 100) {
-    return Response.json({ error: "Vul je naam in." }, { status: 400 });
+    return Response.json({ error: localized("Enter your name.", "Vul je naam in.") }, { status: 400 });
   }
 
   if (email.length > 254 || !emailPattern.test(email)) {
-    return Response.json({ error: "Vul een geldig e-mailadres in." }, { status: 400 });
+    return Response.json({ error: localized("Enter a valid email address.", "Vul een geldig e-mailadres in.") }, { status: 400 });
   }
 
   if (subject.length < 2 || subject.length > 160) {
-    return Response.json({ error: "Vul een onderwerp in." }, { status: 400 });
+    return Response.json({ error: localized("Enter a subject.", "Vul een onderwerp in.") }, { status: 400 });
   }
 
   if (message.length < 10 || message.length > 5000) {
     return Response.json(
-      { error: "Je bericht moet tussen de 10 en 5.000 tekens lang zijn." },
+      { error: localized("Your message must be between 10 and 5,000 characters.", "Je bericht moet tussen de 10 en 5.000 tekens lang zijn.") },
       { status: 400 },
     );
   }
@@ -76,7 +80,7 @@ export async function POST(request: Request) {
   if (databaseError) {
     console.error("[contact] Database insert failed", { code: databaseError.code });
     return Response.json(
-      { error: "We konden je bericht niet opslaan. Probeer het opnieuw." },
+      { error: localized("We could not save your message. Please try again.", "We konden je bericht niet opslaan. Probeer het opnieuw.") },
       { status: 500 },
     );
   }

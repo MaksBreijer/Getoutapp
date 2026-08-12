@@ -100,7 +100,7 @@ export default async function AdminPage() {
   );
 
   return (
-    <main className={styles.dashboardPage}>
+    <main className={styles.dashboardPage} lang="nl">
       <header className={styles.dashboardHeader}>
         <Link className={styles.dashboardBrand} href="/">
           <Image src="/getout-logo.png" alt="GetOut" width={48} height={48} />

@@ -2,32 +2,20 @@
 
 import { useEffect, useState } from "react";
 
-const demoStages = [
-  {
-    label: "Wekker gezet",
-    time: "07:00",
-    status: "Klaar voor morgenochtend",
-    action: "START DE WEKKER",
-  },
-  {
-    label: "Wekker actief",
-    time: "07:00",
-    status: "De tag hangt 24 stappen verderop",
-    action: "LOOP NAAR DE TAG",
-  },
-  {
-    label: "Tag gevonden",
-    time: "24",
-    status: "Houd je iPhone bij de GetOut-tag",
-    action: "SCAN DE GETOUT-TAG",
-  },
-  {
-    label: "Weksessie afgerond",
-    time: "✓",
-    status: "Je bent uit bed. Goedemorgen.",
-    action: "NOG EEN KEER",
-  },
-];
+const demoStages = {
+  en: [
+    { label: "Alarm set", time: "07:00", status: "Ready for tomorrow morning", action: "START THE ALARM" },
+    { label: "Alarm active", time: "07:00", status: "The tag is 24 steps away", action: "WALK TO THE TAG" },
+    { label: "Tag found", time: "24", status: "Hold your iPhone near the GetOut tag", action: "SCAN THE GETOUT TAG" },
+    { label: "Wake-up complete", time: "✓", status: "You are out of bed. Good morning.", action: "TRY AGAIN" },
+  ],
+  nl: [
+    { label: "Wekker gezet", time: "07:00", status: "Klaar voor morgenochtend", action: "START DE WEKKER" },
+    { label: "Wekker actief", time: "07:00", status: "De tag hangt 24 stappen verderop", action: "LOOP NAAR DE TAG" },
+    { label: "Tag gevonden", time: "24", status: "Houd je iPhone bij de GetOut-tag", action: "SCAN DE GETOUT-TAG" },
+    { label: "Weksessie afgerond", time: "✓", status: "Je bent uit bed. Goedemorgen.", action: "NOG EEN KEER" },
+  ],
+};
 
 export function SiteInteractions() {
   useEffect(() => {
@@ -135,34 +123,37 @@ export function SiteInteractions() {
   return <div className="scroll-progress" aria-hidden="true" />;
 }
 
-export function AlarmDemo() {
+export function AlarmDemo({ locale }: { locale: "en" | "nl" }) {
   const [stage, setStage] = useState(0);
-  const current = demoStages[stage];
-  const isComplete = stage === demoStages.length - 1;
+  const stages = demoStages[locale];
+  const current = stages[stage];
+  const isDutch = locale === "nl";
+  const isComplete = stage === stages.length - 1;
 
   function advance() {
     setStage((currentStage) =>
-      currentStage === demoStages.length - 1 ? 0 : currentStage + 1,
+      currentStage === stages.length - 1 ? 0 : currentStage + 1,
     );
   }
 
   return (
     <div className="alarm-demo" data-state={stage} data-reveal>
       <div className="alarm-demo-copy">
-        <p>PROBEER HET ZELF</p>
-        <h3>Van wekker naar <em>wakker.</em></h3>
+        <p>{isDutch ? "PROBEER HET ZELF" : "TRY IT YOURSELF"}</p>
+        <h3>{isDutch ? "Van wekker naar" : "From alarm to"} <em>{isDutch ? "wakker." : "awake."}</em></h3>
         <span>
-          Klik door de ochtend heen en ervaar waarom een uitknop buiten
-          handbereik verschil maakt.
+          {isDutch
+            ? "Klik door de ochtend heen en ervaar waarom een uitknop buiten handbereik verschil maakt."
+            : "Click through the morning and discover why an off switch beyond arm’s reach makes a difference."}
         </span>
-        <div className="alarm-demo-steps" aria-label="Voortgang van de demo">
-          {demoStages.map((item, index) => (
+        <div className="alarm-demo-steps" aria-label={isDutch ? "Voortgang van de demo" : "Demo progress"}>
+          {stages.map((item, index) => (
             <button
               type="button"
               key={item.label}
               className={index === stage ? "is-active" : undefined}
               onClick={() => setStage(index)}
-              aria-label={`Ga naar stap ${index + 1}: ${item.label}`}
+              aria-label={`${isDutch ? "Ga naar stap" : "Go to step"} ${index + 1}: ${item.label}`}
               aria-pressed={index === stage}
             >
               <span>{String(index + 1).padStart(2, "0")}</span>

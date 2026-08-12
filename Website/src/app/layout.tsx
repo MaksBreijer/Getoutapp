@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
-  category: "productiviteit",
+  category: "productivity",
   formatDetection: {
     email: false,
     address: false,
@@ -46,14 +46,15 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     url: "/",
     siteName: SITE_NAME,
-    locale: "nl_NL",
+    locale: "en_US",
+    alternateLocale: ["nl_NL"],
     type: "website",
     images: [
       {
-        url: "/og-nl.png",
+        url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "GetOut-wekker voor iPhone met de tekst: de uitknop van je wekker hangt ergens anders",
+        alt: "GetOut alarm for iPhone with the text: your alarm's off switch lives somewhere else",
       },
     ],
   },
@@ -61,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["/og-nl.png"],
+    images: ["/og.png"],
   },
 };
 
@@ -74,7 +75,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="nl">
+    <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>{children}</body>
     </html>
   );

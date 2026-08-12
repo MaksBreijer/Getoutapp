@@ -2,7 +2,31 @@
 
 import { FormEvent, useState } from "react";
 
-export function SignupForm() {
+const copy = {
+  en: {
+    genericError: "Something went wrong. Please try again.",
+    success: "You are on the list.",
+    welcome: "Welcome to GetOut.",
+    email: "Email address",
+    placeholder: "YOUR EMAIL ADDRESS",
+    submitting: "JOINING…",
+    submit: "JOIN THE LIST",
+    consent: "I want to receive launch and product news from GetOut by email. I can unsubscribe at any time.",
+  },
+  nl: {
+    genericError: "Er ging iets mis. Probeer het opnieuw.",
+    success: "Je staat op de lijst.",
+    welcome: "Welkom bij GetOut.",
+    email: "E-mailadres",
+    placeholder: "JOUW E-MAILADRES",
+    submitting: "AANMELDEN…",
+    submit: "MELD JE AAN",
+    consent: "Ik wil lancerings- en productnieuws van GetOut per e-mail ontvangen. Afmelden kan op elk moment.",
+  },
+};
+
+export function SignupForm({ locale }: { locale: "en" | "nl" }) {
+  const text = copy[locale];
   const [joined, setJoined] = useState(false);
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -18,18 +42,19 @@ export function SignupForm() {
     try {
       const response = await fetch("/api/signup", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "Accept-Language": locale },
         body: JSON.stringify({
           email,
           consent: formData.get("consent") === "yes",
           website: formData.get("website"),
+          locale,
         }),
       });
 
       const result = (await response.json()) as { error?: string };
 
       if (!response.ok) {
-        throw new Error(result.error ?? "Er ging iets mis. Probeer het opnieuw.");
+        throw new Error(result.error ?? text.genericError);
       }
 
       setJoined(true);
@@ -37,7 +62,7 @@ export function SignupForm() {
       setError(
         submitError instanceof Error
           ? submitError.message
-          : "Er ging iets mis. Probeer het opnieuw.",
+          : text.genericError,
       );
     } finally {
       setSubmitting(false);
@@ -48,20 +73,20 @@ export function SignupForm() {
     return (
       <div className="signup-success" role="status">
         <span>✓</span>
-        <div><strong>Je staat op de lijst.</strong><small>Welkom bij GetOut.</small></div>
+        <div><strong>{text.success}</strong><small>{text.welcome}</small></div>
       </div>
     );
   }
 
   return (
     <form className="signup-form" onSubmit={submit} noValidate>
-      <label className="sr-only" htmlFor="email">E-mailadres</label>
+      <label className="sr-only" htmlFor="email">{text.email}</label>
       <input
         id="email"
         type="email"
         value={email}
         onChange={(event) => setEmail(event.target.value)}
-        placeholder="JOUW E-MAILADRES"
+        placeholder={text.placeholder}
         autoComplete="email"
         inputMode="email"
         maxLength={254}
@@ -75,12 +100,12 @@ export function SignupForm() {
         <input name="website" type="text" tabIndex={-1} autoComplete="off" />
       </label>
       <button type="submit" disabled={submitting}>
-        {submitting ? "AANMELDEN…" : "MELD JE AAN"}{" "}
+        {submitting ? text.submitting : text.submit}{" "}
         <span aria-hidden="true">↗</span>
       </button>
       <label className="signup-consent">
         <input name="consent" type="checkbox" value="yes" disabled={submitting} required />
-        <span>Ik wil lancerings- en productnieuws van GetOut per e-mail ontvangen. Afmelden kan op elk moment.</span>
+        <span>{text.consent}</span>
       </label>
       {error ? <p className="signup-error" id="signup-error" role="alert">{error}</p> : null}
     </form>

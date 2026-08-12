@@ -18,7 +18,7 @@ export default async function AdminLoginPage({
   const params = await searchParams;
 
   return (
-    <main className={styles.loginPage}>
+    <main className={styles.loginPage} lang="nl">
       <section className={styles.loginCard}>
         <Link className={styles.loginBrand} href="/">
           <Image src="/getout-logo.png" alt="GetOut" width={58} height={58} />

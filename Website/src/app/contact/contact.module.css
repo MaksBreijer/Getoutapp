@@ -3,6 +3,9 @@
 .brand { display: flex; align-items: center; gap: 13px; }
 .brand img { border-radius: 14px; }
 .brand strong { font-size: 22px; letter-spacing: -1px; }
+.actions { display: flex; align-items: center; gap: 8px; }
+.language { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(23,22,19,.2); border-radius: 50%; font: 750 8px/1 var(--font-geist-mono), monospace; transition: background .2s ease, transform .2s ease; }
+.language:hover { background: #f87836; transform: rotate(-7deg); }
 .back { min-height: 48px; padding: 0 20px; display: flex; align-items: center; gap: 16px; background: #171613; color: white; font: 750 8px/1 var(--font-geist-mono), monospace; letter-spacing: .8px; }
 .back span { color: #f87836; }
 .content { width: min(1240px, calc(100% - 50px)); margin: 0 auto; padding: 90px 0 110px; display: grid; grid-template-columns: .9fr 1.1fr; gap: 90px; align-items: start; }
@@ -40,6 +43,8 @@
   .header,
   .content { width: min(100% - 28px, 1240px); }
   .brand strong { display: none; }
+  .language { width: 40px; height: 40px; }
+  .back { padding: 0 14px; font-size: 7px; }
   .content { padding-top: 50px; }
   .intro h1 { font-size: 54px; letter-spacing: -3.5px; }
   .formCard { padding: 23px 18px; box-shadow: 5px 5px 0 #171613; }
