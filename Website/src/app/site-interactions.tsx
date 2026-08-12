@@ -19,7 +19,7 @@ const demoStages = [
     label: "Tag gevonden",
     time: "24",
     status: "Houd je iPhone bij de GetOut-tag",
-    action: "SCAN DE NFC-TAG",
+    action: "SCAN DE GETOUT-TAG",
   },
   {
     label: "Weksessie afgerond",
@@ -192,4 +192,3 @@ export function AlarmDemo() {
     </div>
   );
 }
-

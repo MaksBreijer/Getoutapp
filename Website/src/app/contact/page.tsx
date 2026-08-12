@@ -10,12 +10,12 @@ import styles from "./contact.module.css";
 export const metadata: Metadata = {
   title: "Contact opnemen",
   description:
-    "Neem contact op met GetOut voor vragen over de wekker-app, de NFC-tag of je inschrijving voor de eerste oplage.",
+    "Neem contact op met GetOut voor vragen over de wekker-app, de GetOut-tag of je inschrijving voor de eerste oplage.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact opnemen | GetOut",
     description:
-      "Stel je vraag over de GetOut-wekkerapp, de NFC-tag of je inschrijving.",
+      "Stel je vraag over de GetOut-wekkerapp, de GetOut-tag of je inschrijving.",
     url: "/contact",
     siteName: SITE_NAME,
     locale: "nl_NL",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
         url: "/og-nl.png",
         width: 1200,
         height: 630,
-        alt: "GetOut NFC-wekker voor iPhone",
+        alt: "GetOut-wekker voor iPhone",
       },
     ],
   },
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Contact opnemen | GetOut",
     description:
-      "Stel je vraag over de GetOut-wekkerapp, de NFC-tag of je inschrijving.",
+      "Stel je vraag over de GetOut-wekkerapp, de GetOut-tag of je inschrijving.",
     images: ["/og-nl.png"],
   },
 };
@@ -53,7 +53,7 @@ export default function ContactPage() {
         <div className={styles.intro}>
           <p>CONTACT · GETOUT</p>
           <h1>Wij helpen je<br /><em>uit bed.</em></h1>
-          <span>Heb je een vraag over de wekker-app, de NFC-tag, je inschrijving of iets anders? Stuur ons gerust een bericht.</span>
+          <span>Heb je een vraag over de wekker-app, de GetOut-tag, je inschrijving of iets anders? Stuur ons gerust een bericht.</span>
           <small>Ons antwoord gaat rechtstreeks naar het e-mailadres dat je invult.</small>
         </div>
         <div className={styles.formCard}>

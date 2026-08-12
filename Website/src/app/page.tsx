@@ -35,7 +35,7 @@ const steps = [
   {
     number: "03",
     verb: "Scannen",
-    title: "Scan de NFC-tag",
+    title: "Scan de GetOut-tag",
     copy: "Loop naar de gekoppelde tag en scan hem met je iPhone. Als de wekker stopt, ben jij al uit bed.",
     glyph: "SCAN",
   },
@@ -68,7 +68,7 @@ const faqs = [
   {
     question: "Heb ik de officiële GetOut-tag nodig?",
     answer:
-      "GetOut is ontworpen voor ondersteunde NFC-tags. De officiële GetOut-tag is getest, herkenbaar vormgegeven en direct klaar om te bevestigen.",
+      "De officiële GetOut-tag is getest, herkenbaar vormgegeven en direct klaar om te bevestigen en te koppelen.",
   },
   {
     question: "Waar kan ik de tag het beste plaatsen?",
@@ -177,7 +177,7 @@ export default function Home() {
           <p className="kicker"><span /> DE WEKKER DIE JE UIT BED LAAT KOMEN</p>
           <h1 id="hero-title">De <em>uitknop</em> van je wekker hangt ergens anders.</h1>
           <p className="hero-lede">
-            GetOut is een wekker-app voor iPhone. De wekker stopt pas als je uit bed bent, naar de gekoppelde NFC-tag bent gelopen en die scant. Geen puzzels. Geen discussie. Gewoon: voeten op de vloer.
+            GetOut is een wekker-app voor iPhone. De wekker stopt pas als je uit bed bent, naar de gekoppelde GetOut-tag bent gelopen en die scant. Geen puzzels. Geen discussie. Gewoon: voeten op de vloer.
           </p>
           <div className="hero-actions">
             <a className="button primary-button" href="#drop">Meld je aan voor de eerste oplage <span>↗</span></a>
@@ -185,7 +185,7 @@ export default function Home() {
           </div>
           <div className="hero-trust">
             <div><strong>iOS 26+</strong><small>WEKKER-APP VOOR IPHONE</small></div>
-            <div><strong>NFC</strong><small>TAG ZONDER BATTERIJ</small></div>
+            <div><strong>0×</strong><small>DE TAG OPLADEN</small></div>
             <div><strong>1×</strong><small>GEEN MAANDELIJKSE KOSTEN</small></div>
           </div>
         </div>
@@ -217,7 +217,7 @@ export default function Home() {
           <h2 id="manifesto-title">Wilskracht is geen betrouwbare <em>wekkerfunctie.</em></h2>
           <div className="manifesto-copy">
             <p>Je avondzelf wil echt opstaan. Je ochtendzelf is half in slaap, heeft de uitknop in de hand en is verrassend goed in smoesjes bedenken.</p>
-            <p>GetOut haalt die beslissing weg bij je bed. De NFC-tag wordt het eindpunt van je wekker en het begin van je ochtend.</p>
+            <p>GetOut haalt die beslissing weg bij je bed. De GetOut-tag wordt het eindpunt van je wekker en het begin van je ochtend.</p>
           </div>
         </div>
 
@@ -270,7 +270,7 @@ export default function Home() {
           <div className="product-image-wrap" data-reveal>
             <Image
               src="/getout-tag-mockup-v2.png"
-              alt="Productconcept van de oranje GetOut NFC-tag, bevestigingsstrip en crèmekleurige verpakking"
+              alt="Productconcept van de oranje GetOut-tag, bevestigingsstrip en crèmekleurige verpakking"
               fill
               sizes="(max-width: 760px) 100vw, 53vw"
             />
@@ -281,10 +281,10 @@ export default function Home() {
           <div className="product-panel" data-reveal>
             <p className="kicker"><span /> EEN KLEINE TAG MET ÉÉN DUIDELIJKE TAAK</p>
             <h2 id="product-title">Plaats de uitknop <em>waar jij wakker wilt worden.</em></h2>
-            <p className="product-lede">Koppel de NFC-tag eenmalig, geef hem een vaste plek en laat afstand doen wat motivatie niet voor elkaar krijgt.</p>
+            <p className="product-lede">Koppel de GetOut-tag eenmalig, geef hem een vaste plek en laat afstand doen wat motivatie niet voor elkaar krijgt.</p>
 
             <div className="included-list">
-              <div><span>✓</span><p><strong>Officiële GetOut-tag</strong><small>Concept: 40 mm, NFC zonder batterij</small></p></div>
+              <div><span>✓</span><p><strong>Officiële GetOut-tag</strong><small>Concept: 40 mm, zonder batterij</small></p></div>
               <div><span>✓</span><p><strong>Verwijderbare bevestiging</strong><small>Voor de badkamer, keuken of hal</small></p></div>
               <div><span>✓</span><p><strong>Toegang tot de GetOut-app</strong><small>Bedoeld als eenmalige aankoop</small></p></div>
             </div>
@@ -303,7 +303,7 @@ export default function Home() {
           <p className="section-index dark-index"><span>04</span> WAAROM GETOUT</p>
           <div className="different-heading" data-reveal>
             <div>
-              <p className="kicker orange-kicker"><span /> MEER DAN ALLEEN EEN NFC-TAG</p>
+              <p className="kicker orange-kicker"><span /> MEER DAN ALLEEN EEN TAG</p>
               <h2 id="different-title">Gemaakt voor het moment waarop je motivatie <em>nog slaapt.</em></h2>
             </div>
             <div className="engine-phone" aria-label="Conceptscherm van een actieve GetOut-wekker">
@@ -378,7 +378,7 @@ export default function Home() {
               height={415}
               sizes="90px"
             />
-            <p>De NFC-wekker voor iPhone<br />die je aan de andere kant van de kamer stopt.</p>
+            <p>De wekker voor iPhone<br />die je aan de andere kant van de kamer stopt.</p>
           </div>
           <div className="footer-links">
             <div><strong>PRODUCT</strong><a href="#how">Hoe het werkt</a><a href="#product">GetOut-tag</a><a href="#different">Waarom GetOut</a></div>

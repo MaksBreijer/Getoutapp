@@ -4,7 +4,7 @@ import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${SITE_NAME} — NFC-wekker voor iPhone`,
+    name: `${SITE_NAME} — wekker voor iPhone`,
     short_name: SITE_NAME,
     description: SITE_DESCRIPTION,
     start_url: "/",
@@ -21,4 +21,3 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
   };
 }
-

@@ -53,7 +53,7 @@ export const metadata: Metadata = {
         url: "/og-nl.png",
         width: 1200,
         height: 630,
-        alt: "GetOut NFC-wekker voor iPhone met de tekst: de uitknop van je wekker hangt ergens anders",
+        alt: "GetOut-wekker voor iPhone met de tekst: de uitknop van je wekker hangt ergens anders",
       },
     ],
   },
